@@ -1,0 +1,3 @@
+*.ipynb -linguist-detectable
+*.html linguist-documentation
+assets/*.svg linguist-generated=true
