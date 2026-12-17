@@ -148,3 +148,144 @@ def bandpass_filter(signal, low_bpm=MIN_BPM, high_bpm=MAX_BPM, fs=FS_HZ, order=F
         1D numpy array of the bandpass-filtered signal.
     """
     low_hz = low_bpm / SECONDS_PER_MIN
+    high_hz = high_bpm / SECONDS_PER_MIN
+    b, a = sp.signal.butter(order, [low_hz, high_hz], btype="bandpass", fs=fs)
+    return sp.signal.filtfilt(b, a, signal)
+
+
+def compute_acc_magnitude(accx, accy, accz, low_bpm=MIN_BPM, high_bpm=MAX_BPM, fs=FS_HZ, order=FILTER_ORDER):
+    """Aggregate 3-axis accelerometer signals into a filtered 3D magnitude signal.
+
+    Taking the Euclidean norm of bandpass-filtered axes isolates dynamic arm
+    acceleration (removing static gravity) and captures 2x stride rectification
+    harmonics that frequently contaminate wrist PPG during running.
+
+    Args:
+        accx: 1D numpy array of filtered x-axis acceleration.
+        accy: 1D numpy array of filtered y-axis acceleration.
+        accz: 1D numpy array of filtered z-axis acceleration.
+        low_bpm: Lower passband cutoff in beats per minute.
+        high_bpm: Upper passband cutoff in beats per minute.
+        fs: Sampling frequency in Hz.
+        order: Butterworth filter order.
+
+    Returns:
+        1D numpy array of the bandpass-filtered 3D acceleration magnitude.
+    """
+    acc_mag = np.sqrt(accx**2 + accy**2 + accz**2)
+    return bandpass_filter(acc_mag, low_bpm=low_bpm, high_bpm=high_bpm, fs=fs, order=order)
+
+
+def nlms_motion_cancel(ppg, ref_signals, filter_len=NLMS_FILTER_LEN, mu=NLMS_STEP_SIZE, eps=NLMS_EPS):
+    """Suppress motion artifacts in PPG via multi-channel NLMS adaptive filtering.
+
+    Each accelerometer reference channel is normalized to unit standard
+    deviation before adaptive FIR weight updates so step-size stability is
+    invariant to sensor amplitude scaling.
+
+    Args:
+        ppg: 1D numpy array of bandpass-filtered PPG signal.
+        ref_signals: Sequence of 1D numpy arrays for motion reference channels.
+        filter_len: Number of FIR filter taps per reference channel.
+        mu: Normalized LMS adaptation step size.
+        eps: Small constant for numerical stability.
+
+    Returns:
+        1D numpy array of the motion-compensated PPG signal.
+    """
+    n_samples = len(ppg)
+    ppg_std = np.std(ppg) + eps
+    ppg_norm = ppg / ppg_std
+
+    # Stack normalized, zero-padded reference channels into shape (n_channels, filter_len - 1 + n_samples)
+    # for fast contiguous slice indexing during sample-by-sample causal FIR updates.
+    padded_refs = np.vstack(
+        [np.concatenate((np.zeros(filter_len - 1), ref / (np.std(ref) + eps))) for ref in ref_signals]
+    )
+    weights = np.zeros((padded_refs.shape[0], filter_len))
+    cleaned = np.zeros(n_samples)
+
+    for i in range(n_samples):
+        x_taps = padded_refs[:, i : i + filter_len][:, ::-1]
+        y_hat = np.sum(weights * x_taps)
+        err = ppg_norm[i] - y_hat
+        power = np.sum(x_taps * x_taps) + eps
+        weights += (mu / power) * err * x_taps
+        cleaned[i] = err * ppg_std
+
+    return cleaned
+
+
+def compute_sliding_spectra(
+    signal,
+    fs=FS_HZ,
+    window_sec=WINDOW_SEC,
+    step_sec=STEP_SEC,
+    nfft=NFFT,
+    low_bpm=MIN_BPM,
+    high_bpm=MAX_BPM,
+):
+    """Compute normalized passband power spectra over vectorized sliding windows.
+
+    Args:
+        signal: 1D numpy array of the time-series signal.
+        fs: Sampling frequency in Hz.
+        window_sec: Analysis window duration in seconds.
+        step_sec: Step size between consecutive windows in seconds.
+        nfft: FFT size (zero-padded for high frequency resolution).
+        low_bpm: Lower frequency bound in BPM.
+        high_bpm: Upper frequency bound in BPM.
+
+    Returns:
+        Tuple (freqs_bpm, spectra_matrix, window_centers_sec) where freqs_bpm
+        is a 1D array of passband frequencies in BPM, spectra_matrix has shape
+        (n_windows, n_freqs), and window_centers_sec is a 1D array of window
+        center timestamps in seconds.
+    """
+    win_len = int(round(window_sec * fs))
+    step_len = int(round(step_sec * fs))
+    hann_window = np.hanning(win_len)
+
+    freqs_full_bpm = np.fft.rfftfreq(nfft, d=1.0 / fs) * SECONDS_PER_MIN
+    band_mask = (freqs_full_bpm >= low_bpm) & (freqs_full_bpm <= high_bpm)
+    freqs_bpm = freqs_full_bpm[band_mask]
+
+    starts = np.arange(0, len(signal) - win_len + 1, step_len)
+    idx_matrix = starts[:, None] + np.arange(win_len)[None, :]
+    windows = signal[idx_matrix] * hann_window[None, :]
+
+    power = np.abs(np.fft.rfft(windows, n=nfft, axis=1))[:, band_mask] ** 2
+    spectra_matrix = power / (np.sum(power, axis=1, keepdims=True) + SPECTRUM_EPS)
+    centers_sec = (starts + win_len / 2.0) / fs
+
+    return freqs_bpm, spectra_matrix, centers_sec
+
+
+def viterbi_track_bpm(
+    spectra_matrix,
+    freqs_bpm,
+    trans_sigma_bpm=VITERBI_TRANS_SIGMA_BPM,
+    max_jump_bpm=VITERBI_MAX_JUMP_BPM,
+):
+    """Track the globally optimal smooth pulse rate trajectory via Viterbi DP.
+
+    Args:
+        spectra_matrix: 2D array (n_windows, n_freqs) of normalized power spectra.
+        freqs_bpm: 1D array of frequency bin centers in BPM.
+        trans_sigma_bpm: Standard deviation (BPM) of the Gaussian transition prior.
+        max_jump_bpm: Maximum allowed BPM change between consecutive windows.
+
+    Returns:
+        1D numpy array of estimated pulse rates in BPM for each window.
+    """
+    n_windows, n_bins = spectra_matrix.shape
+    log_obs = np.log(spectra_matrix + LOG_PROB_EPS)
+
+    diff_matrix = np.abs(freqs_bpm[:, None] - freqs_bpm[None, :])
+    trans_penalty = -0.5 * (diff_matrix / trans_sigma_bpm) ** 2
+    trans_penalty[diff_matrix > max_jump_bpm] = VITERBI_FORBIDDEN_SCORE
+
+    dp_scores = np.zeros((n_windows, n_bins))
+    backpointers = np.zeros((n_windows, n_bins), dtype=int)
+    dp_scores[0] = log_obs[0]
+
