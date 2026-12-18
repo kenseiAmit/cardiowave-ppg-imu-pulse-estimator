@@ -289,3 +289,141 @@ def viterbi_track_bpm(
     backpointers = np.zeros((n_windows, n_bins), dtype=int)
     dp_scores[0] = log_obs[0]
 
+    for t in range(1, n_windows):
+        candidate_scores = dp_scores[t - 1][:, None] + trans_penalty
+        best_prev = np.argmax(candidate_scores, axis=0)
+        dp_scores[t] = candidate_scores[best_prev, np.arange(n_bins)] + log_obs[t]
+        backpointers[t] = best_prev
+
+    best_path = np.zeros(n_windows, dtype=int)
+    best_path[-1] = int(np.argmax(dp_scores[-1]))
+    for t in range(n_windows - 2, -1, -1):
+        best_path[t] = backpointers[t + 1, best_path[t + 1]]
+
+    return freqs_bpm[best_path]
+
+
+def compute_confidence(spectra_matrix, freqs_bpm, est_bpms, band_bpm=CONFIDENCE_BAND_BPM):
+    """Compute per-window confidence from spectral energy concentration.
+
+    Args:
+        spectra_matrix: 2D array (n_windows, n_freqs) of normalized power spectra.
+        freqs_bpm: 1D array of frequency bin centers in BPM.
+        est_bpms: 1D array of estimated pulse rates in BPM.
+        band_bpm: Half-width (BPM) around est_bpm over which energy is summed.
+
+    Returns:
+        1D numpy array of confidence scores in [0, 1].
+    """
+    # Vectorized mask of shape (n_windows, n_freqs)
+    band_masks = np.abs(freqs_bpm[None, :] - est_bpms[:, None]) <= band_bpm
+    return np.sum(spectra_matrix * band_masks, axis=1)
+
+
+def pair_estimates_with_reference(est_bpms, est_centers_sec, confs, ref_bpms, window_sec=WINDOW_SEC, step_sec=STEP_SEC):
+    """Align pulse rate estimates with reference BPM values and compute errors.
+
+    When the number of sliding windows matches the reference length, estimates
+    are paired 1:1. Otherwise, nearest-neighbor timestamp matching is used.
+
+    Args:
+        est_bpms: 1D array of estimated pulse rates in BPM.
+        est_centers_sec: 1D array of estimate window center timestamps in seconds.
+        confs: 1D array of confidence scores aligned with est_bpms.
+        ref_bpms: 1D array of ground-truth reference BPM values.
+        window_sec: Reference window length in seconds.
+        step_sec: Reference window step size in seconds.
+
+    Returns:
+        Tuple (errors, aligned_confs) as 1D numpy arrays matching ref_bpms length.
+    """
+    if len(est_bpms) == len(ref_bpms):
+        return np.abs(est_bpms - ref_bpms), confs
+
+    ref_centers_sec = (np.arange(len(ref_bpms)) * step_sec) + (window_sec / 2.0)
+    nearest_idx = np.argmin(np.abs(est_centers_sec[:, None] - ref_centers_sec[None, :]), axis=0)
+    return np.abs(est_bpms[nearest_idx] - ref_bpms), confs[nearest_idx]
+
+
+def RunPulseRateAlgorithm(
+    data_fl,
+    ref_fl,
+    fs=FS_HZ,
+    low_bpm=MIN_BPM,
+    high_bpm=MAX_BPM,
+    window_sec=WINDOW_SEC,
+    step_sec=STEP_SEC,
+    filter_order=FILTER_ORDER,
+    nfft=NFFT,
+    nlms_len=NLMS_FILTER_LEN,
+    nlms_mu=NLMS_STEP_SIZE,
+    trans_sigma_bpm=VITERBI_TRANS_SIGMA_BPM,
+    max_jump_bpm=VITERBI_MAX_JUMP_BPM,
+    conf_band_bpm=CONFIDENCE_BAND_BPM,
+):
+    """Estimate pulse rate and confidence for a single Troika recording.
+
+    Args:
+        data_fl: Path to the .mat file containing PPG and accelerometer signals.
+        ref_fl: Path to the .mat file containing ground-truth BPM0 reference.
+        fs: Sampling rate in Hz.
+        low_bpm: Minimum physiological pulse rate in BPM.
+        high_bpm: Maximum physiological pulse rate in BPM.
+        window_sec: Sliding window duration in seconds.
+        step_sec: Step between consecutive estimates in seconds.
+        filter_order: Butterworth bandpass filter order.
+        nfft: FFT size for spectral estimation.
+        nlms_len: Number of FIR taps for NLMS motion cancellation.
+        nlms_mu: NLMS adaptation step size.
+        trans_sigma_bpm: Viterbi Gaussian transition standard deviation in BPM.
+        max_jump_bpm: Maximum allowed BPM jump per step in Viterbi tracking.
+        conf_band_bpm: Spectral half-width in BPM for confidence calculation.
+
+    Returns:
+        Tuple (errors, confidence) of 1D numpy arrays containing per-estimate
+        absolute BPM errors and corresponding confidence values.
+    """
+    ppg, accx, accy, accz = LoadTroikaDataFile(data_fl)
+    ref_bpm = sp.io.loadmat(ref_fl)['BPM0'].flatten()
+
+    ppg_f = bandpass_filter(ppg, low_bpm=low_bpm, high_bpm=high_bpm, fs=fs, order=filter_order)
+    accx_f = bandpass_filter(accx, low_bpm=low_bpm, high_bpm=high_bpm, fs=fs, order=filter_order)
+    accy_f = bandpass_filter(accy, low_bpm=low_bpm, high_bpm=high_bpm, fs=fs, order=filter_order)
+    accz_f = bandpass_filter(accz, low_bpm=low_bpm, high_bpm=high_bpm, fs=fs, order=filter_order)
+    acc_mag_f = compute_acc_magnitude(accx_f, accy_f, accz_f, low_bpm=low_bpm, high_bpm=high_bpm, fs=fs, order=filter_order)
+
+    ppg_clean = nlms_motion_cancel(
+        ppg_f,
+        [accx_f, accy_f, accz_f, acc_mag_f],
+        filter_len=nlms_len,
+        mu=nlms_mu,
+    )
+
+    freqs_bpm, spectra_matrix, centers_sec = compute_sliding_spectra(
+        ppg_clean,
+        fs=fs,
+        window_sec=window_sec,
+        step_sec=step_sec,
+        nfft=nfft,
+        low_bpm=low_bpm,
+        high_bpm=high_bpm,
+    )
+
+    est_bpms = viterbi_track_bpm(
+        spectra_matrix,
+        freqs_bpm,
+        trans_sigma_bpm=trans_sigma_bpm,
+        max_jump_bpm=max_jump_bpm,
+    )
+    confidence = compute_confidence(spectra_matrix, freqs_bpm, est_bpms, band_bpm=conf_band_bpm)
+
+    errors, confidence = pair_estimates_with_reference(
+        est_bpms,
+        centers_sec,
+        confidence,
+        ref_bpm,
+        window_sec=window_sec,
+        step_sec=step_sec,
+    )
+    return errors, confidence
+
