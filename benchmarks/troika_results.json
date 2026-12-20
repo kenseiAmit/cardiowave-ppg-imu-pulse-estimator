@@ -1,0 +1,83 @@
+{
+  "overall_windows": 1726,
+  "mae_100pct_bpm": 5.41,
+  "mae_90pct_availability_bpm": 4.67,
+  "cold_start_mae_90pct_bpm": 5.91,
+  "clinical_target_bpm": 15.0,
+  "unit_test_error_bpm": 0.71,
+  "cast_subjects": 1537,
+  "trials": [
+    {
+      "trial": "DATA_01_TYPE01",
+      "windows": 148,
+      "mae_100": 6.95,
+      "mae_90": 6.61
+    },
+    {
+      "trial": "DATA_02_TYPE02",
+      "windows": 148,
+      "mae_100": 2.38,
+      "mae_90": 1.46
+    },
+    {
+      "trial": "DATA_03_TYPE02",
+      "windows": 140,
+      "mae_100": 2.61,
+      "mae_90": 1.74
+    },
+    {
+      "trial": "DATA_04_TYPE01",
+      "windows": 107,
+      "mae_100": 3.9,
+      "mae_90": 3.89
+    },
+    {
+      "trial": "DATA_04_TYPE02",
+      "windows": 146,
+      "mae_100": 1.66,
+      "mae_90": 1.12
+    },
+    {
+      "trial": "DATA_05_TYPE02",
+      "windows": 146,
+      "mae_100": 1.04,
+      "mae_90": 0.96
+    },
+    {
+      "trial": "DATA_06_TYPE02",
+      "windows": 150,
+      "mae_100": 6.57,
+      "mae_90": 4.71
+    },
+    {
+      "trial": "DATA_07_TYPE02",
+      "windows": 143,
+      "mae_100": 15.81,
+      "mae_90": 14.19
+    },
+    {
+      "trial": "DATA_08_TYPE02",
+      "windows": 160,
+      "mae_100": 1.01,
+      "mae_90": 0.93
+    },
+    {
+      "trial": "DATA_10_TYPE02",
+      "windows": 149,
+      "mae_100": 16.25,
+      "mae_90": 16.27
+    },
+    {
+      "trial": "DATA_11_TYPE02",
+      "windows": 143,
+      "mae_100": 2.87,
+      "mae_90": 2.6
+    },
+    {
+      "trial": "DATA_12_TYPE02",
+      "windows": 146,
+      "mae_100": 3.66,
+      "mae_90": 1.98
+    }
+  ]
+}
