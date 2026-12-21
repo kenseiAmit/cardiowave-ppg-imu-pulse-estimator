@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 860" width="1480" height="860" role="img" aria-label="CardioWave: Motion-Compensated Wearable PPG + IMU Pulse Estimator">
+  <defs>
+    <pattern id="archGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.8" stroke-opacity="0.7"/>
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="zoneShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <marker id="arrow_0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/></marker>
+    <marker id="arrow_1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/></marker>
+    <marker id="arrow_2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/></marker>
+    <marker id="arrow_3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7C3AED"/></marker>
+    <linearGradient id="topBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="35%" stop-color="#4F46E5"/>
+      <stop offset="70%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="1480" height="860" rx="20" fill="#F8FAFC"/>
+  <rect width="1480" height="860" rx="20" fill="url(#archGrid)"/>
+  <rect x="1" y="1" width="1478" height="858" rx="19" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M 2 20 Q 2 2 20 2 L 1460 2 Q 1478 2 1478 20 L 1478 92 L 2 92 Z" fill="#FFFFFF"/>
+  <rect x="2" y="2" width="1476" height="5" rx="2.5" fill="url(#topBarGrad)"/>
+  <line x1="2" y1="92" x2="1478" y2="92" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g transform="translate(28, 22)">
+    <rect width="48" height="48" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <path d="M11 26 H17 L21 16 L26 36 L30 22 L33 26 H37" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="90" y="45" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="800" letter-spacing="-0.4">CardioWave: Motion-Compensated Wearable PPG + IMU Pulse Estimator</text>
+  <text x="90" y="68" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Reference Blueprint · 40-240 BPM Butterworth Bandpass, Multi-Channel NLMS Canceller, Viterbi Tracker &amp; CAST Analytics</text>
+  
+  <g transform="translate(48, 118)">
+    <rect width="326" height="650" rx="16" fill="#F0F9FF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#zoneShadow)"/>
+    <rect x="0" y="0" width="326" height="6" rx="3" fill="#0284C7"/>
+    <rect x="18" y="20" width="189" height="24" rx="12" fill="#0284C7" fill-opacity="0.12" stroke="#0284C7" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="30" y="36" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8">1. WEARABLE BIOSIGNALS</text>
+    <g transform="translate(18, 64)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#0284C7"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">125 Hz PPG + 3-Axis IMU</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Troika Training &amp; Held-Out Sets</text>
+    </g>    <line x1="163" y1="180" x2="163" y2="200" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_0)"/>
+    <g transform="translate(18, 202)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#0284C7"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">4th-Order Bandpass</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">0.667-4.0 Hz (40-240 BPM)</text>
+    </g>    <line x1="163" y1="318" x2="163" y2="338" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_0)"/>
+    <g transform="translate(18, 340)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#0284C7"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">3D Dynamic Accel Mag</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Motion Reference Channel</text>
+    </g>    <line x1="163" y1="456" x2="163" y2="476" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_0)"/>
+    <g transform="translate(18, 478)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#0284C7"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">8s Sliding Windows</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">2s Stride · 4,096-pt Hanning FFT</text>
+    </g>  </g>
+  <g transform="translate(400, 118)">
+    <rect width="326" height="650" rx="16" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#zoneShadow)"/>
+    <rect x="0" y="0" width="326" height="6" rx="3" fill="#4F46E5"/>
+    <rect x="18" y="20" width="196" height="24" rx="12" fill="#4F46E5" fill-opacity="0.12" stroke="#4F46E5" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="30" y="36" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8">2. NLMS NOISE CANCELLER</text>
+    <g transform="translate(18, 64)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#4F46E5"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Multi-Channel FIR</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">21-Tap Adaptive Filter (mu=0.08)</text>
+    </g>    <line x1="163" y1="180" x2="163" y2="200" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_1)"/>
+    <g transform="translate(18, 202)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#4F46E5"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">AccX, AccY, AccZ, |Acc|</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Suppresses Running Artifacts</text>
+    </g>    <line x1="163" y1="318" x2="163" y2="338" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_1)"/>
+    <g transform="translate(18, 340)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#4F46E5"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Cardiac Harmonic Preserve</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Clean Passband Power Spectrum</text>
+    </g>    <line x1="163" y1="456" x2="163" y2="476" stroke="#4F46E5" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_1)"/>
+    <g transform="translate(18, 478)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#4F46E5"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Spectral Energy Ratio</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">±7.5 BPM Confidence Band</text>
+    </g>  </g>
+  <g transform="translate(752, 118)">
+    <rect width="326" height="650" rx="16" fill="#ECFDF5" stroke="#CBD5E1" stroke-width="1.3" filter="url(#zoneShadow)"/>
+    <rect x="0" y="0" width="326" height="6" rx="3" fill="#059669"/>
+    <rect x="18" y="20" width="182" height="24" rx="12" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="30" y="36" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8">3. VITERBI HR TRACKER</text>
+    <g transform="translate(18, 64)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#059669"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Dynamic Programming</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Gaussian Slew-Rate Prior (σ=8)</text>
+    </g>    <line x1="163" y1="180" x2="163" y2="200" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_2)"/>
+    <g transform="translate(18, 202)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#059669"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Max Jump Guard = 25 BPM</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Prevents Motion-Spike Glitches</text>
+    </g>    <line x1="163" y1="318" x2="163" y2="338" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_2)"/>
+    <g transform="translate(18, 340)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#059669"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">MAE @ 90% = 4.67 BPM</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">1,726 Windows (vs &lt;15 BPM SLA)</text>
+    </g>    <line x1="163" y1="456" x2="163" y2="476" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_2)"/>
+    <g transform="translate(18, 478)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#059669"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Unit Test Error = 0.71 BPM</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">5.91 BPM Cold-Start Mid-Run</text>
+    </g>  </g>
+  <g transform="translate(1104, 118)">
+    <rect width="326" height="650" rx="16" fill="#F5F3FF" stroke="#CBD5E1" stroke-width="1.3" filter="url(#zoneShadow)"/>
+    <rect x="0" y="0" width="326" height="6" rx="3" fill="#7C3AED"/>
+    <rect x="18" y="20" width="174" height="24" rx="12" fill="#7C3AED" fill-opacity="0.12" stroke="#7C3AED" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="30" y="36" fill="#7C3AED" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8">4. NHLBI CAST COHORT</text>
+    <g transform="translate(18, 64)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#7C3AED"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">1,537 Post-MI Subjects</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">24-Hour 1 Hz Holter ECG -&gt; PPG</text>
+    </g>    <line x1="163" y1="180" x2="163" y2="200" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_3)"/>
+    <g transform="translate(18, 202)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#7C3AED"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">5th-Percentile RHR</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Sleep/Rest Baseline Extraction</text>
+    </g>    <line x1="163" y1="318" x2="163" y2="338" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_3)"/>
+    <g transform="translate(18, 340)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#7C3AED"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Age x Sex Stratification</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">1,543 Metadata Profiles Verified</text>
+    </g>    <line x1="163" y1="456" x2="163" y2="476" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow_3)"/>
+    <g transform="translate(18, 478)">
+      <rect width="290" height="116" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#cardShadow)"/>
+      <rect x="0" y="14" width="4" height="88" rx="2" fill="#7C3AED"/>
+      <text x="20" y="38" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700">Clinical Trend Discovery</text>
+      <text x="20" y="72" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Age Peak &amp; Female &gt; Male RHR</text>
+    </g>  </g>
+    <line x1="374" y1="443" x2="397" y2="443" stroke="#0284C7" stroke-width="2.4" marker-end="url(#arrow_0)"/>  <line x1="726" y1="443" x2="749" y2="443" stroke="#4F46E5" stroke-width="2.4" marker-end="url(#arrow_1)"/>  <line x1="1078" y1="443" x2="1101" y2="443" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow_2)"/>
+    <g transform="translate(48, 796)">
+    <rect width="206" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="16" cy="19" r="4" fill="#059669"/>
+    <text x="28" y="23.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">TROIKA MAE@90%: 4.67 BPM</text>
+  </g>  <g transform="translate(270, 796)">
+    <rect width="206" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="16" cy="19" r="4" fill="#059669"/>
+    <text x="28" y="23.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">CLINICAL SLA: &lt; 15.0 BPM</text>
+  </g>  <g transform="translate(492, 796)">
+    <rect width="199" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="16" cy="19" r="4" fill="#059669"/>
+    <text x="28" y="23.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">UNIT TEST ERR: 0.71 BPM</text>
+  </g>  <g transform="translate(707, 796)">
+    <rect width="228" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="16" cy="19" r="4" fill="#059669"/>
+    <text x="28" y="23.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">CAST COHORT: 1,537 Subjects</text>
+  </g>  <g transform="translate(951, 796)">
+    <rect width="192" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <circle cx="16" cy="19" r="4" fill="#059669"/>
+    <text x="28" y="23.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">DSP: NLMS + Viterbi DP</text>
+  </g>
+</svg>
