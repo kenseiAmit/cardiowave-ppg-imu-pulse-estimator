@@ -43,3 +43,6 @@ Motion-compensated **wearable Photoplethysmography (PPG) + 3-axis Accelerometer 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
+pytest -v
+cardiowave --data data/samples/DATA_01_TYPE01.mat --ref data/samples/REF_01_TYPE01.mat
+```
