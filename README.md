@@ -35,3 +35,11 @@ Motion-compensated **wearable Photoplethysmography (PPG) + 3-axis Accelerometer 
 | Error vs. Confidence Availability | CAST Resting HR by Age & Sex (`N=1,537`) |
 | :---: | :---: |
 | ![Error vs Availability](docs/images/error_vs_availability.png) | ![CAST Cohort](docs/images/cast_resting_hr_by_age_sex.png) |
+
+---
+
+## 2. Quickstart & Offline Verification
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
