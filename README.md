@@ -19,3 +19,19 @@
 Motion-compensated **wearable Photoplethysmography (PPG) + 3-axis Accelerometer (IMU)** pulse rate estimation and clinical cohort analytics suite. Uses a 4th-order Butterworth cardiac bandpass (`40–240 BPM`), multi-channel **NLMS adaptive noise cancellation**, **Viterbi dynamic programming** heart-rate tracking, and spectral-energy confidence scoring—achieving **`4.67 BPM` MAE at `90%` availability** across `1,726` Troika windows (well below the `< 15.0 BPM` clinical threshold) and **`0.71 BPM`** on held-out verification.
 
 ---
+
+## 1. Benchmark Summary & Troika Signal Evidence
+
+| Evaluation Metric | CardioWave Result | Clinical SLA Target |
+| :--- | :---: | :---: |
+| **Troika MAE @ 90% Availability (`1,726` windows)** | **`4.67 BPM`** | `< 15.0 BPM` |
+| **Troika MAE @ 100% Availability** | `5.41 BPM` | — |
+| **Cold-Start Mid-Run MAE @ 90% Availability** | `5.91 BPM` | `< 15.0 BPM` |
+| **Held-Out Workspace Unit Test Error** | **`0.71 BPM`** | `< 15.0 BPM` |
+| **NHLBI CAST Post-MI Clinical Cohort** | **`1,537` 24h Recordings** | `Age × Sex` RHR Validation |
+
+![Troika 12-Trial MAE](docs/images/troika_12_trial_mae.png)
+
+| Error vs. Confidence Availability | CAST Resting HR by Age & Sex (`N=1,537`) |
+| :---: | :---: |
+| ![Error vs Availability](docs/images/error_vs_availability.png) | ![CAST Cohort](docs/images/cast_resting_hr_by_age_sex.png) |
