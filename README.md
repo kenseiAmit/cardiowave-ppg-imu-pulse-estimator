@@ -46,3 +46,10 @@ pip install -e ".[dev]"
 pytest -v
 cardiowave --data data/samples/DATA_01_TYPE01.mat --ref data/samples/REF_01_TYPE01.mat
 ```
+
+
+### Additional Empirical Telemetry
+
+![Per-Trial Spectral Confidence Gating MAE Reduction vs. 15 BPM Clinical Floor](docs/images/troika_confidence_gating_gains.png)
+
+![Optical PPG & IMU Motion-Artifact Spectral Separation](docs/images/ppg_mechanics.png)
